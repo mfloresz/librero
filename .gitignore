@@ -1,0 +1,19 @@
+# Fuentes originales (EPUBs/extracciones/CSVs) — copyright de terceros, solo local
+Biblias/
+
+# Datos derivados (build reproducible desde Biblias/)
+procesado/*.db
+procesado/*.db-journal
+procesado/*.db-wal
+procesado/*.db-shm
+procesado/images/
+procesado/fixed/
+procesado/*.log
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# Binario del servidor MCP (build reproducible: CGO_ENABLED=0 go build)
+mcp-server/librero-mcp
+mcp-server/bin/

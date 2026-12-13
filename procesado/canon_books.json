@@ -1,0 +1,266 @@
+{
+ "GEN": {
+  "name_es": "Génesis",
+  "chapters": 50
+ },
+ "EXO": {
+  "name_es": "Éxodo",
+  "chapters": 40
+ },
+ "LEV": {
+  "name_es": "Levítico",
+  "chapters": 27
+ },
+ "NUM": {
+  "name_es": "Números",
+  "chapters": 36
+ },
+ "DEU": {
+  "name_es": "Deuteronomio",
+  "chapters": 34
+ },
+ "JOS": {
+  "name_es": "Josué",
+  "chapters": 24
+ },
+ "JDG": {
+  "name_es": "Jueces",
+  "chapters": 21
+ },
+ "RUT": {
+  "name_es": "Rut",
+  "chapters": 4
+ },
+ "1SA": {
+  "name_es": "1 Samuel",
+  "chapters": 31
+ },
+ "2SA": {
+  "name_es": "2 Samuel",
+  "chapters": 24
+ },
+ "1KI": {
+  "name_es": "1 Reyes",
+  "chapters": 22
+ },
+ "2KI": {
+  "name_es": "2 Reyes",
+  "chapters": 25
+ },
+ "1CH": {
+  "name_es": "1 Crónicas",
+  "chapters": 29
+ },
+ "2CH": {
+  "name_es": "2 Crónicas",
+  "chapters": 36
+ },
+ "EZR": {
+  "name_es": "Esdras",
+  "chapters": 10
+ },
+ "NEH": {
+  "name_es": "Nehemías",
+  "chapters": 13
+ },
+ "EST": {
+  "name_es": "Ester",
+  "chapters": 10
+ },
+ "JOB": {
+  "name_es": "Job",
+  "chapters": 42
+ },
+ "PSA": {
+  "name_es": "Salmo",
+  "chapters": 150
+ },
+ "PRO": {
+  "name_es": "Proverbios",
+  "chapters": 31
+ },
+ "ECC": {
+  "name_es": "Eclesiastés",
+  "chapters": 12
+ },
+ "SNG": {
+  "name_es": "Cantares",
+  "chapters": 8
+ },
+ "ISA": {
+  "name_es": "Isaías",
+  "chapters": 66
+ },
+ "JER": {
+  "name_es": "Jeremías",
+  "chapters": 52
+ },
+ "LAM": {
+  "name_es": "Lamentaciones",
+  "chapters": 5
+ },
+ "EZK": {
+  "name_es": "Ezequiel",
+  "chapters": 48
+ },
+ "DAN": {
+  "name_es": "Daniel",
+  "chapters": 12
+ },
+ "HOS": {
+  "name_es": "Oseas",
+  "chapters": 14
+ },
+ "JOL": {
+  "name_es": "Joel",
+  "chapters": 3
+ },
+ "AMO": {
+  "name_es": "Amós",
+  "chapters": 9
+ },
+ "OBA": {
+  "name_es": "Abdías",
+  "chapters": 1
+ },
+ "JON": {
+  "name_es": "Jonás",
+  "chapters": 4
+ },
+ "MIC": {
+  "name_es": "Miqueas",
+  "chapters": 7
+ },
+ "NAM": {
+  "name_es": "Nahúm",
+  "chapters": 3
+ },
+ "HAB": {
+  "name_es": "Habacuc",
+  "chapters": 3
+ },
+ "ZEP": {
+  "name_es": "Sofonías",
+  "chapters": 3
+ },
+ "HAG": {
+  "name_es": "Hageo",
+  "chapters": 2
+ },
+ "ZEC": {
+  "name_es": "Zacarías",
+  "chapters": 14
+ },
+ "MAL": {
+  "name_es": "Malaquías",
+  "chapters": 4
+ },
+ "MAT": {
+  "name_es": "Mateo",
+  "chapters": 28
+ },
+ "MRK": {
+  "name_es": "Marcos",
+  "chapters": 16
+ },
+ "LUK": {
+  "name_es": "Lucas",
+  "chapters": 24
+ },
+ "JHN": {
+  "name_es": "Juan",
+  "chapters": 21
+ },
+ "ACT": {
+  "name_es": "Hechos",
+  "chapters": 28
+ },
+ "ROM": {
+  "name_es": "Romanos",
+  "chapters": 16
+ },
+ "1CO": {
+  "name_es": "1 Corintios",
+  "chapters": 16
+ },
+ "2CO": {
+  "name_es": "2 Corintios",
+  "chapters": 13
+ },
+ "GAL": {
+  "name_es": "Gálatas",
+  "chapters": 6
+ },
+ "EPH": {
+  "name_es": "Efesios",
+  "chapters": 6
+ },
+ "PHP": {
+  "name_es": "Filipenses",
+  "chapters": 4
+ },
+ "COL": {
+  "name_es": "Colosenses",
+  "chapters": 4
+ },
+ "1TH": {
+  "name_es": "1 Tesalonicenses",
+  "chapters": 5
+ },
+ "2TH": {
+  "name_es": "2 Tesalonicenses",
+  "chapters": 3
+ },
+ "1TI": {
+  "name_es": "1 Timoteo",
+  "chapters": 6
+ },
+ "2TI": {
+  "name_es": "2 Timoteo",
+  "chapters": 4
+ },
+ "TIT": {
+  "name_es": "Tito",
+  "chapters": 3
+ },
+ "PHM": {
+  "name_es": "Filemón",
+  "chapters": 1
+ },
+ "HEB": {
+  "name_es": "Hebreos",
+  "chapters": 13
+ },
+ "JAS": {
+  "name_es": "Santiago",
+  "chapters": 5
+ },
+ "1PE": {
+  "name_es": "1 Pedro",
+  "chapters": 5
+ },
+ "2PE": {
+  "name_es": "2 Pedro",
+  "chapters": 3
+ },
+ "1JN": {
+  "name_es": "1 Juan",
+  "chapters": 5
+ },
+ "2JN": {
+  "name_es": "2 Juan",
+  "chapters": 1
+ },
+ "3JN": {
+  "name_es": "3 Juan",
+  "chapters": 1
+ },
+ "JUD": {
+  "name_es": "Judas",
+  "chapters": 1
+ },
+ "REV": {
+  "name_es": "Apocalipsis",
+  "chapters": 22
+ }
+}

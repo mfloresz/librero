@@ -1,0 +1,123 @@
+name: Build
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version override (e.g. 0.1.0)"
+        required: false
+
+permissions:
+  contents: write
+
+env:
+  BIN: librero-mcp
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            goos: linux
+            goarch: amd64
+            suffix: linux-amd64
+
+          - os: ubuntu-latest
+            goos: linux
+            goarch: arm64
+            suffix: linux-arm64
+
+          - os: ubuntu-latest
+            goos: linux
+            goarch: arm
+            goarm: 7
+            suffix: linux-armv7
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: mcp-server/go.mod
+
+      - name: Go vet + test
+        working-directory: mcp-server
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: Determine version
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.version }}" ]; then
+            echo "value=${{ inputs.version }}" >> $GITHUB_OUTPUT
+          elif [ -n "${{ github.ref_name }}" ]; then
+            echo "value=${{ github.ref_name }}" >> $GITHUB_OUTPUT
+          else
+            echo "value=0.1.0" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Build binary
+        working-directory: mcp-server
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+          GOARM: ${{ matrix.goarm }}
+          CGO_ENABLED: "0"
+        run: |
+          BIN="${{ env.BIN }}-${{ matrix.suffix }}-${{ steps.version.outputs.value }}"
+          go build \
+            -trimpath \
+            -ldflags="-s -w -X main.Version=${{ steps.version.outputs.value }}" \
+            -o "bin/$BIN" \
+            .
+
+      - name: Install UPX
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq upx-ucl
+
+      - name: Compress with UPX
+        shell: bash
+        working-directory: mcp-server/bin
+        run: |
+          if command -v upx &>/dev/null; then
+            upx --best --lzma "${{ env.BIN }}-${{ matrix.suffix }}-${{ steps.version.outputs.value }}" || true
+          else
+            echo "UPX not available, skipping compression"
+          fi
+
+      - name: Fix permissions
+        shell: bash
+        working-directory: mcp-server
+        run: chmod +x bin/${{ env.BIN }}-${{ matrix.suffix }}-${{ steps.version.outputs.value }}
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BIN }}-${{ matrix.suffix }}
+          path: mcp-server/bin/${{ env.BIN }}-${{ matrix.suffix }}-${{ steps.version.outputs.value }}
+
+  release:
+    needs: [build]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/**/*
+          generate_release_notes: true
